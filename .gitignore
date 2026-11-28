@@ -4,3 +4,6 @@ __pycache__/
 
 # Temporary files written by the tests
 tmp_*.html
+
+# Screenshots/previews at the top level (site images live in images/)
+/*.png
