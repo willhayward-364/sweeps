@@ -388,6 +388,13 @@ def test_weeks_awards_and_roundup():
     text = module.week_roundup(week2)
     assert "Robin &amp; Davey" in text and "364, Keano &amp; Rich" in text and "giant-kill" in text
 
+    # While a week is still going, no Bottler or table-move awards yet
+    live = module.build_weeks(matches, now=datetime(2026, 11, 22, 12, tzinfo=timezone.utc))[-1]
+    assert not live["complete"]
+    titles = {a["title"] for a in module.week_awards(live)}
+    assert "Bottler of the Week" not in titles and "Biggest Faller" not in titles
+    assert module.week_roundup(live).startswith("So far")
+
 
 def test_badges_from_streaks():
     games = [(2, 0, False), (1, 0, False), (3, 1, False), (0, 0, False), (5, 2, False)]

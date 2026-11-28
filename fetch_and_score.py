@@ -1019,7 +1019,9 @@ def week_awards(week: dict) -> list[dict]:
     top, top_pts = _leaders(scores, "points")
     low, low_pts = _leaders(scores, "points", lowest=True)
     add("🏆", "Player of the Week", top, f"{top_pts} pts")
-    if low_pts != top_pts:
+    # Bottom spot and table moves only mean something once the week is over
+    final = week["complete"]
+    if final and low_pts != top_pts:
         add("💩", "Bottler of the Week", low, f"{low_pts} pt{'s' if low_pts != 1 else ''}")
     for kill in week["giant_kills"]:
         add("🗡️", "Giant-Kill of the Week", kill["owners"], f"{kill['team']} {kill['score']} {kill['opponent']}")
@@ -1029,7 +1031,7 @@ def week_awards(week: dict) -> list[dict]:
     goals, goals_n = _leaders(scores, "goals")
     if goals_n:
         add("⚽", "Goal Machine", goals, f"{goals_n} goals")
-    if week["rank_before"]:
+    if final and week["rank_before"]:
         moves = {p: week["rank_before"][p] - week["rank_after"][p] for p in PLAYERS}
         best, worst = max(moves.values()), min(moves.values())
         if best > 0:
@@ -1065,14 +1067,16 @@ def week_roundup(week: dict) -> str:
         return ordered[0] if len(ordered) == 1 else ", ".join(ordered[:-1]) + " & " + ordered[-1]
 
     lines = [TOP_LINES[n % len(TOP_LINES)].format(names=names(top), pts=top_pts)]
-    if low_pts != top_pts:
+    if not week["complete"]:
+        lines[0] = f"So far {names(top)} leads the week on {top_pts} point{'s' if top_pts != 1 else ''}."
+    if week["complete"] and low_pts != top_pts:
         lines.append(LOW_LINES[n % len(LOW_LINES)].format(
             names=names(low), pts=f"{low_pts} point{'s' if low_pts != 1 else ''}"))
     if week["giant_kills"]:
         kill = week["giant_kills"][0]
         lines.append(f"{kill['team']} beat {kill['opponent']} {kill['score']}: +3 giant-kill bonus for {names(kill['owners'])}.")
     leaders = [p for p, r in week["rank_after"].items() if r == 1]
-    if week["rank_before"] and not any(week["rank_before"][p] == 1 for p in leaders):
+    if week["complete"] and week["rank_before"] and not any(week["rank_before"][p] == 1 for p in leaders):
         lines.append(f"New leader: {names(leaders)} goes top of the table.")
     return " ".join(escape(line) for line in lines)
 
