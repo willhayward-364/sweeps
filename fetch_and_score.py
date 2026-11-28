@@ -1198,8 +1198,8 @@ def render_week_teaser(matches: list[dict]) -> str:
         return ""
     week = done[-1]
     top, pts = _leaders(week["scores"], "points")
-    return (f'\n  <a class="card teaser" href="form.html">🏆 <strong>Player of the Week {week["number"]}:</strong> '
-            f'{escape(_names(set(top)))} · {pts} pts <span class="muted">See the round-up ›</span></a>')
+    return (f'\n  <a class="card teaser" href="form.html"><span>🏆 <strong>Player of the Week {week["number"]}:</strong> '
+            f'{escape(_names(set(top)))} · {pts} pts</span><span class="muted">Round-up ›</span></a>')
 
 
 # ==========================================

@@ -1186,14 +1186,18 @@ tr.breakdown td {
 
 /* Standings: last week's Player of the Week */
 .teaser {
-  display: block;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 10px;
+  flex-wrap: wrap;
   text-decoration: none;
   color: var(--text);
   font-size: var(--fs-small);
   padding: 8px 12px;
 }
 .teaser strong { color: var(--gold); }
-.teaser .muted { float: right; }
+.teaser .muted { white-space: nowrap; }
 
 /* Players: achievement badges */
 .badges {
