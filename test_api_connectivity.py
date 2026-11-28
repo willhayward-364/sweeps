@@ -411,6 +411,12 @@ def test_shame_escalates_with_days():
     assert module.shame_level(module.days_unpaid(since + timedelta(days=10))) == "OVERDUE"
     assert module.shame_level(module.days_unpaid(since + timedelta(days=20))) == "NAMED & SHAMED"
     assert module.shame_level(module.days_unpaid(since + timedelta(days=40))) == "BAILIFFS SENT"
+    # Days count from the season's first match
+    first = module.first_match_date([_m("2026-08-21T19:00:00Z", "Arsenal FC", 1, "Chelsea FC", 0),
+                                     _m("2026-09-01T19:00:00Z", "Hull City AFC", 1, "Chelsea FC", 0)])
+    assert str(first) == "2026-08-21"
+    from datetime import date
+    assert module.days_unpaid(date(2026, 11, 28), since=first) == 99
 
 
 def test_latest_results_page_renders_team_crests():

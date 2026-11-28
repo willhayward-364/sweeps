@@ -160,8 +160,9 @@ PLAYER_NICKNAMES = {
 
 # Hall of Shame: players who haven't paid their subs yet. Remove a player once they pay.
 UNPAID_SUBS = ["Player B", "Player E"]  # Keano, Robin
-# When the unpaid list started (the Hall of Shame went up); "days on the run" counts from here.
-UNPAID_SINCE = date(2026, 11, 1)
+# Subs were due by the first match of the season; "days on the run" counts from that
+# match's date (taken from the results). UNPAID_SINCE is only a fallback before any results.
+UNPAID_SINCE = date(2026, 8, 21)
 
 # Players who have just paid get a celebration for 48 hours (UTC time they paid).
 RECENTLY_PAID = {
@@ -1737,9 +1738,15 @@ LAST_SEEN = [
 ]
 
 
-def days_unpaid(today: date | None = None) -> int:
+def first_match_date(matches: list[dict]) -> date:
+    """UK date of the season's first match (when subs were due)."""
+    kickoffs = [k for k in (uk_kickoff(m.get("utcDate", "")) for m in matches) if k]
+    return min(kickoffs).date() if kickoffs else UNPAID_SINCE
+
+
+def days_unpaid(today: date | None = None, since: date | None = None) -> int:
     today = today or datetime.now(UK_TIMEZONE).date()
-    return max((today - UNPAID_SINCE).days, 0)
+    return max((today - (since or UNPAID_SINCE)).days, 0)
 
 
 def shame_level(days: int) -> str:
@@ -1750,11 +1757,13 @@ def unpaid_marker(player: str) -> str:
     return '<span class="unpaid-flag" title="Subs unpaid">🚨</span>' if player in UNPAID_SUBS else ""
 
 
-def render_shame_page(scores: dict | None = None, version: str | None = None, output_path: str | None = None):
+def render_shame_page(scores: dict | None = None, version: str | None = None, output_path: str | None = None,
+                      matches: list[dict] | None = None):
     """The Hall of Shame: a WANTED poster for everyone who hasn't paid their subs."""
     celebrations = render_celebration_cards()
     if UNPAID_SUBS:
-        days = days_unpaid()
+        due = first_match_date(matches or [])
+        days = days_unpaid(since=due)
         level = shame_level(days)
         cards = []
         for i, player in enumerate(UNPAID_SUBS):
@@ -1780,7 +1789,8 @@ def render_shame_page(scores: dict | None = None, version: str | None = None, ou
         body = (
             f'  <h2 class="section-heading">Subs outstanding · {days} days and counting</h2>'
             + '\n  <div class="wanted-grid">' + "".join(cards) + "\n  </div>"
-            + '\n  <p class="table-key">Pay the treasurer and your poster comes down. Simple as that.</p>'
+            + f'\n  <p class="table-key">Subs were due by the first match ({due:%a} {due.day} {due:%b}). '
+            + 'Pay the treasurer and your poster comes down. Simple as that.</p>'
         )
     else:
         body = '  <div class="card empty-note">Everyone has paid their subs. 🎉 Nothing to see here.</div>'
@@ -1866,6 +1876,6 @@ if __name__ == "__main__":
     render_latest_results_page(matches, version=next_version)
     render_upcoming_fixtures_page(version=next_version, scores=scores)
     render_prizes_page(matches, scores, version=next_version)
-    render_shame_page(scores, version=next_version)
+    render_shame_page(scores, version=next_version, matches=matches)
     render_rules_page(pots_html=render_pots_quadrant(), version=next_version)
     record_published_matches(matches)
