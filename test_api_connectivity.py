@@ -273,7 +273,8 @@ def test_shame_page_lists_unpaid_players():
     render_shame_page(output_path=out)
     html = out.read_text(encoding="utf-8")
     for player in fetch_and_score.UNPAID_SUBS:
-        assert fetch_and_score.get_player_display_name(player) in html
+        assert fetch_and_score.get_player_display_name(player).upper() in html   # WANTED poster
+    assert html.count('class="card wanted-card"') == len(fetch_and_score.UNPAID_SUBS)
     assert 'href="shame.html" class="nav-btn active"' in html
 
     original = list(fetch_and_score.UNPAID_SUBS)
@@ -401,6 +402,17 @@ def test_badges_from_streaks():
     assert module._streaks(games, lambda r: r[0] > r[1], 3) == 1     # won 3 in a row once
     assert module._streaks(games, lambda r: r[0] >= r[1], 5) == 1    # unbeaten 5
     assert module._streaks(games, lambda r: r[1] == 0, 3) == 0       # no 3 clean sheets in a row
+
+
+def test_shame_escalates_with_days():
+    from datetime import date, timedelta
+    since = module.UNPAID_SINCE
+    assert module.shame_level(module.days_unpaid(since + timedelta(days=3))) == "UNPAID"
+    assert module.shame_level(module.days_unpaid(since + timedelta(days=10))) == "OVERDUE"
+    assert module.shame_level(module.days_unpaid(since + timedelta(days=20))) == "FINAL DEMAND"
+    assert module.shame_level(module.days_unpaid(since + timedelta(days=40))) == "BAILIFFS SENT"
+    ticker = module.render_shame_ticker(since + timedelta(days=27))
+    assert "Keano &amp; Robin" in ticker and "27 days" in ticker and "FINAL DEMAND" in ticker
 
 
 def test_latest_results_page_renders_team_crests():

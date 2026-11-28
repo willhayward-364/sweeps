@@ -160,6 +160,8 @@ PLAYER_NICKNAMES = {
 
 # Hall of Shame: players who haven't paid their subs yet. Remove a player once they pay.
 UNPAID_SUBS = ["Player B", "Player E"]  # Keano, Robin
+# When the unpaid list started (the Hall of Shame went up); "days on the run" counts from here.
+UNPAID_SINCE = date(2026, 11, 1)
 
 # Players who have just paid get a celebration for 48 hours (UTC time they paid).
 RECENTLY_PAID = {
@@ -820,7 +822,7 @@ def render_points_table(scores: dict, show_teams: bool = True, breakdown: dict[s
             f"""
       <tr data-player="{player}">
         <td class="col-rank">{rank}</td>
-        <td class="col-player"><span class="player-name">{avatar_img(player)}{get_player_display_name(player)}</span></td>{teams_cell}
+        <td class="col-player"><span class="player-name">{avatar_img(player)}{get_player_display_name(player)}{unpaid_marker(player)}</span></td>{teams_cell}
         <td class="col-stat">{data.get('played', 0)}</td>
         <td class="col-stat">{data['wins']}</td>
         <td class="col-stat">{data['draws']}</td>
@@ -1714,32 +1716,122 @@ CELEBRATION_SCRIPT = """
   </script>"""
 
 
+# The longer it goes on, the worse the stamp: (from this many days, stamp text)
+SHAME_LEVELS = [
+    (0, "UNPAID"),
+    (7, "OVERDUE"),
+    (14, "FINAL DEMAND"),
+    (28, "BAILIFFS SENT"),
+]
+WANTED_CRIMES = [
+    "Crimes against the kitty",
+    "Grand theft sweepstake",
+    "Aggravated tight-fistedness",
+    "Fleeing the treasurer",
+]
+LAST_SEEN = [
+    "checking the league table, again",
+    "at the bar. Not buying.",
+    'claiming the bank app is "down"',
+    'telling everyone he\'s "sorted it"',
+]
+
+
+def days_unpaid(today: date | None = None) -> int:
+    today = today or datetime.now(UK_TIMEZONE).date()
+    return max((today - UNPAID_SINCE).days, 0)
+
+
+def shame_level(days: int) -> str:
+    return [label for threshold, label in SHAME_LEVELS if days >= threshold][-1]
+
+
+def render_shame_ticker(today: date | None = None) -> str:
+    """Red warning strip on every page while anyone is unpaid (can be swiped away for a day)."""
+    if not UNPAID_SUBS:
+        return ""
+    days = days_unpaid(today)
+    names = " & ".join(get_player_display_name(p) for p in UNPAID_SUBS)
+    return f"""
+  <div class="shame-ticker" data-dismiss-day="1">
+    <a href="shame.html">🚨 <strong>Still unpaid:</strong> {escape(names)} · {days} days · <strong>{shame_level(days)}</strong></a>
+    <button type="button" class="celebrate-close" aria-label="Dismiss for today">✕</button>
+  </div>"""
+
+
+SHAME_TICKER_SCRIPT = """
+  <script>
+    // The unpaid strip can be swiped away or closed, but only until tomorrow.
+    (function () {
+      var KEY = "shameTickerHiddenOn";
+      function today() { return new Date().toISOString().slice(0, 10); }
+      function init() {
+        var strip = document.querySelector(".shame-ticker");
+        if (!strip || strip.dataset.ready) return;
+        strip.dataset.ready = "1";
+        try { if (localStorage.getItem(KEY) === today()) { strip.remove(); return; } } catch (e) {}
+        function hide(dir) {
+          try { localStorage.setItem(KEY, today()); } catch (e) {}
+          strip.style.transition = "transform 0.25s ease, opacity 0.25s ease";
+          strip.style.transform = "translateX(" + (dir || 1) * 110 + "%)";
+          strip.style.opacity = "0";
+          setTimeout(function () { strip.remove(); }, 250);
+        }
+        strip.querySelector(".celebrate-close").addEventListener("click", function () { hide(1); });
+        var x0 = null, dx = 0;
+        strip.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; dx = 0; strip.style.transition = "none"; }, { passive: true });
+        strip.addEventListener("touchmove", function (e) {
+          if (x0 === null) return;
+          dx = e.touches[0].clientX - x0;
+          strip.style.transform = "translateX(" + dx + "px)";
+        }, { passive: true });
+        strip.addEventListener("touchend", function () {
+          if (x0 === null) return;
+          x0 = null;
+          if (Math.abs(dx) > 80) { hide(dx > 0 ? 1 : -1); return; }
+          strip.style.transition = "transform 0.2s ease"; strip.style.transform = "";
+        });
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+    })();
+  </script>"""
+
+
+def unpaid_marker(player: str) -> str:
+    return ' <span class="unpaid-flag" title="Subs unpaid">🚨</span>' if player in UNPAID_SUBS else ""
+
+
 def render_shame_page(scores: dict | None = None, version: str | None = None, output_path: str | None = None):
-    """Light-hearted list of players who haven't paid their subs."""
+    """The Hall of Shame: a WANTED poster for everyone who hasn't paid their subs."""
     celebrations = render_celebration_cards()
     if UNPAID_SUBS:
+        days = days_unpaid()
+        level = shame_level(days)
         cards = []
         for i, player in enumerate(UNPAID_SUBS):
             points = (scores or {}).get(player, {}).get("points")
-            points_note = f'<span class="muted">{points} pts and counting</span>' if points is not None else ""
+            points_note = (
+                f'<div class="wanted-line">Still happily collecting <strong>{points} points</strong></div>'
+                if points is not None else ""
+            )
             cards.append(
                 f"""
-  <div class="card shame-card">
-    <div class="shame-head">
-      {avatar_img(player, "avatar avatar-lg shame-avatar")}
-      <div class="shame-text">
-        <span class="player-name">{get_player_display_name(player)}</span>
-        <span class="shame-line">{SHAME_LINES[i % len(SHAME_LINES)]}</span>
-      </div>
-      <span class="shame-stamp">UNPAID</span>
-    </div>
+  <div class="card wanted-card">
+    <div class="wanted-title">WANTED</div>
+    <div class="wanted-sub">{WANTED_CRIMES[i % len(WANTED_CRIMES)]}</div>
+    {avatar_img(player, "avatar wanted-photo")}
+    <div class="wanted-name">{get_player_display_name(player).upper()}</div>
+    <div class="wanted-line">Days on the run: <strong>{days}</strong></div>
+    <div class="wanted-line">Last seen: {escape(LAST_SEEN[i % len(LAST_SEEN)])}</div>
     {points_note}
+    <div class="wanted-reward">REWARD: his subs</div>
+    <span class="wanted-stamp">{level}</span>
   </div>"""
             )
         body = (
-            '  <h2 class="section-heading">Subs outstanding</h2>'
-            + "".join(cards)
-            + '\n  <p class="table-key">Paid up? Get your name off this page by settling with the treasurer.</p>'
+            f'  <h2 class="section-heading">Subs outstanding · {days} days and counting</h2>'
+            + '\n  <div class="wanted-grid">' + "".join(cards) + "\n  </div>"
+            + '\n  <p class="table-key">Pay the treasurer and your poster comes down. Simple as that.</p>'
         )
     else:
         body = '  <div class="card empty-note">Everyone has paid their subs. 🎉 Nothing to see here.</div>'
@@ -1815,7 +1907,10 @@ if __name__ == "__main__":
     # Celebration banner on every page while someone's payment is being celebrated
     import layout
     banner = render_celebration_banner()
-    layout.SITE_BANNER = banner + CELEBRATION_SCRIPT if banner else ""
+    layout.SITE_BANNER = (banner + CELEBRATION_SCRIPT if banner else "")
+    # ...and a red "still unpaid" strip while anyone owes subs
+    ticker = render_shame_ticker()
+    layout.SITE_BANNER += ticker + SHAME_TICKER_SCRIPT if ticker else ""
 
     # 4. Scoring and page generation
     scores = calculate_scores(matches)
