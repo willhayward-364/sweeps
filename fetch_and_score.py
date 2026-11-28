@@ -1910,7 +1910,7 @@ if __name__ == "__main__":
     layout.SITE_BANNER = (banner + CELEBRATION_SCRIPT if banner else "")
     # ...and a red "still unpaid" strip while anyone owes subs
     ticker = render_shame_ticker()
-    layout.SITE_BANNER += ticker + SHAME_TICKER_SCRIPT if ticker else ""
+    layout.SHAME_BANNER = ticker + SHAME_TICKER_SCRIPT if ticker else ""
 
     # 4. Scoring and page generation
     scores = calculate_scores(matches)
