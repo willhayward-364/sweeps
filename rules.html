@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rules · LSB Sweepstake</title>
-  <link rel="stylesheet" href="style.css?v=f843452e">
+  <link rel="stylesheet" href="style.css?v=3ccd1c71">
 </head>
 <body>
   
@@ -55,45 +55,6 @@
           try { sessionStorage.setItem("spursLogo", active ? "1" : "0"); } catch (e) {}
         }
       });
-    })();
-  </script>
-  <div class="shame-ticker" data-dismiss-day="1">
-    <a href="shame.html">🚨 <strong>Still unpaid:</strong> Keano &amp; Robin · 27 days · <strong>NAMED &amp; SHAMED</strong></a>
-    <button type="button" class="celebrate-close" aria-label="Dismiss for today">✕</button>
-  </div>
-  <script>
-    // The unpaid strip can be swiped away or closed, but only until tomorrow.
-    (function () {
-      var KEY = "shameTickerHiddenOn";
-      function today() { return new Date().toISOString().slice(0, 10); }
-      function init() {
-        var strip = document.querySelector(".shame-ticker");
-        if (!strip || strip.dataset.ready) return;
-        strip.dataset.ready = "1";
-        try { if (localStorage.getItem(KEY) === today()) { strip.remove(); return; } } catch (e) {}
-        function hide(dir) {
-          try { localStorage.setItem(KEY, today()); } catch (e) {}
-          strip.style.transition = "transform 0.25s ease, opacity 0.25s ease";
-          strip.style.transform = "translateX(" + (dir || 1) * 110 + "%)";
-          strip.style.opacity = "0";
-          setTimeout(function () { strip.remove(); }, 250);
-        }
-        strip.querySelector(".celebrate-close").addEventListener("click", function () { hide(1); });
-        var x0 = null, dx = 0;
-        strip.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; dx = 0; strip.style.transition = "none"; }, { passive: true });
-        strip.addEventListener("touchmove", function (e) {
-          if (x0 === null) return;
-          dx = e.touches[0].clientX - x0;
-          strip.style.transform = "translateX(" + dx + "px)";
-        }, { passive: true });
-        strip.addEventListener("touchend", function () {
-          if (x0 === null) return;
-          x0 = null;
-          if (Math.abs(dx) > 80) { hide(dx > 0 ? 1 : -1); return; }
-          strip.style.transition = "transform 0.2s ease"; strip.style.transform = "";
-        });
-      }
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
     })();
   </script>
   <main>
@@ -200,7 +161,7 @@
 
   </main>
   <footer class="site-footer">
-    <div class="version-banner">Version <strong>v2.0.0</strong> &nbsp;•&nbsp; Run <strong>#281</strong> &nbsp;•&nbsp; Last deployed <strong>2026-11-28 11:57:40 UTC</strong> &nbsp;•&nbsp; API last fetched <strong>2026-11-28 11:57:40 UTC</strong></div>
+    <div class="version-banner">Version <strong>v2.0.0</strong> &nbsp;•&nbsp; Run <strong>#282</strong> &nbsp;•&nbsp; Last deployed <strong>2026-11-28 12:05:34 UTC</strong> &nbsp;•&nbsp; API last fetched <strong>2026-11-28 12:05:34 UTC</strong></div>
     <button type="button" class="egg-ball" aria-label="Play keepy-uppy">⚽</button>
   </footer>
   <div class="game-overlay" hidden>
