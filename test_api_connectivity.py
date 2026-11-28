@@ -353,6 +353,49 @@ def test_paid_celebration_lasts_48_hours():
     assert "Player F" not in module.UNPAID_SUBS
 
 
+def test_h2h_pairings_meet_everyone_once_in_five_weeks():
+    seen = set()
+    for week in range(5):
+        pairs = module.h2h_pairings(week)
+        players = [p for pair in pairs for p in pair]
+        assert sorted(players) == sorted(module.PLAYERS)      # everyone plays every week
+        seen.update(frozenset(pair) for pair in pairs)
+    assert len(seen) == 15                                     # all 15 possible pairings
+
+
+def _m(when, home, hs, away, as_):
+    return {"utcDate": when, "status": "FINISHED", "homeTeam": {"name": home},
+            "awayTeam": {"name": away}, "score": {"fullTime": {"home": hs, "away": as_}}}
+
+
+def test_weeks_awards_and_roundup():
+    from datetime import datetime, timezone
+    matches = [
+        _m("2026-11-15T15:00:00Z", "Arsenal FC", 3, "Liverpool FC", 0),        # Sun: week of Tue 10 Nov
+        _m("2026-11-21T15:00:00Z", "Hull City AFC", 2, "Chelsea FC", 1),       # Sat: week of Tue 17 Nov (giant kill)
+        _m("2026-11-23T20:00:00Z", "Everton FC", 0, "Fulham FC", 0),           # Mon: same week
+    ]
+    weeks = module.build_weeks(matches, now=datetime(2026, 11, 25, 12, tzinfo=timezone.utc))
+    assert [w["label"] for w in weeks] == ["Tue 10 Nov – Mon 16 Nov", "Tue 17 Nov – Mon 23 Nov"]
+    assert all(w["complete"] for w in weeks)
+    week2 = weeks[1]
+    awards = {a["title"]: a for a in module.week_awards(week2)}
+    # Davey: Hull win + giant kill (6) + Everton draw & clean sheet (2) = 8
+    # Robin: Hull win + giant kill (6) + Fulham draw & clean sheet (2) = 8
+    assert awards["Player of the Week"]["players"] == ["Player E", "Player F"]
+    assert awards["Giant-Kill of the Week"]["value"] == "Hull City 2-1 Chelsea"
+    assert awards["Biggest Faller"]["value"] == "down 2 to 4th"
+    text = module.week_roundup(week2)
+    assert "Robin &amp; Davey" in text and "364, Keano &amp; Rich" in text and "giant-kill" in text
+
+
+def test_badges_from_streaks():
+    games = [(2, 0, False), (1, 0, False), (3, 1, False), (0, 0, False), (5, 2, False)]
+    assert module._streaks(games, lambda r: r[0] > r[1], 3) == 1     # won 3 in a row once
+    assert module._streaks(games, lambda r: r[0] >= r[1], 5) == 1    # unbeaten 5
+    assert module._streaks(games, lambda r: r[1] == 0, 3) == 0       # no 3 clean sheets in a row
+
+
 def test_latest_results_page_renders_team_crests():
     from fetch_and_score import render_latest_results_page
 

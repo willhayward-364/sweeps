@@ -26,7 +26,7 @@ def stylesheet_href() -> str:
 
 NAV_ITEMS = [
     ("index.html", "Standings"),
-    ("form.html", "Form"),
+    ("form.html", "This Week"),
     ("players.html", "Players"),
     ("latest_results.html", "Results"),
     ("upcoming_fixtures.html", "Fixtures"),

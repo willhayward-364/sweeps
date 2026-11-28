@@ -2,7 +2,7 @@ import json
 import os
 from html import escape
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -891,7 +891,8 @@ def render_html(scores: dict, matches: list[dict] | None = None, version: str | 
         page="index.html",
         title="Standings · LSB Sweepstake",
         heading="🏆 Standings 2026/27",
-        body=render_points_table(scores, show_teams=True, breakdown=team_points(matches or []))
+        body=render_week_teaser(matches or [])
+        + render_points_table(scores, show_teams=True, breakdown=team_points(matches or []))
         + render_points_race(matches or [])
         + render_season_progress(len(matches) if matches is not None else 0, SEASON_MATCHES),
         output_path=output_path or Path(__file__).with_name("index.html"),
@@ -915,19 +916,359 @@ def calculate_weekly_scores(matches: list[dict]) -> dict:
     return calculate_scores(recent_matches)
 
 
-def render_form_page(matches: list[dict], version: str | None = None, output_path: str | None = None):
-    """Form page (form.html): points scored in the last 7 days."""
-    body = '  <h2 class="section-heading">Last 7 days</h2>' + render_points_table(
-        calculate_weekly_scores(matches), show_teams=False
+# ==========================================
+# This Week page: weekly round-up, awards and head-to-head
+# ==========================================
+# Weeks run Tuesday to Monday (UK time), so a full weekend and any Monday game
+# sit together; weeks with no matches (international breaks) are skipped.
+WEEK_START_WEEKDAY = 1  # Monday = 0, Tuesday = 1
+
+
+def week_start_for(kickoff: datetime) -> date:
+    day = kickoff.date()
+    return day - timedelta(days=(day.weekday() - WEEK_START_WEEKDAY) % 7)
+
+
+def week_label(start: date) -> str:
+    end = start + timedelta(days=6)
+    return f"{start:%a} {start.day} {start:%b} – {end:%a} {end.day} {end:%b}"
+
+
+def ordinal(n: int) -> str:
+    suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suffix}"
+
+
+def rank_positions(scores: dict) -> dict[str, int]:
+    """League position per player (players level on points share a position)."""
+    return {p: 1 + sum(1 for o in scores.values() if o["points"] > d["points"]) for p, d in scores.items()}
+
+
+def h2h_pairings(week_index: int) -> list[tuple[str, str]]:
+    """Round-robin pairings (circle method): over 5 weeks everyone meets everyone once."""
+    players = list(PLAYERS)
+    fixed, others = players[0], players[1:]
+    shift = week_index % len(others)
+    order = [fixed] + others[shift:] + others[:shift]
+    n = len(order)
+    return [(order[i], order[n - 1 - i]) for i in range(n // 2)]
+
+
+def _giant_kills(week_matches: list[dict]) -> list[dict]:
+    kills = []
+    for match in week_matches:
+        home = match.get("homeTeam", {}).get("name", "")
+        away = match.get("awayTeam", {}).get("name", "")
+        score = match.get("score", {}).get("fullTime", {})
+        hs, as_ = score.get("home"), score.get("away")
+        if hs is None or as_ is None:
+            continue
+        for team, opp, scored, conceded in ((home, away, hs, as_), (away, home, as_, hs)):
+            if any(reason == "giant kill" for reason, _ in _score_team_in_match(team, opp, scored, conceded)):
+                all_teams = [t for pot in POTS.values() for t in pot]
+                kills.append({
+                    "team": _selected_team_name(team, all_teams),
+                    "opponent": _selected_team_name(opp, all_teams),
+                    "score": f"{scored}-{conceded}",
+                    "owners": [p for p, teams in PLAYERS.items() if team_is_in_player_selection(team, teams)],
+                })
+    return kills
+
+
+def build_weeks(matches: list[dict], now: datetime | None = None) -> list[dict]:
+    """Every week with matches, oldest first, with scores, ranks, giant kills and head-to-heads."""
+    now_uk = (now or datetime.now(timezone.utc)).astimezone(UK_TIMEZONE)
+    current_start = week_start_for(now_uk)
+
+    by_week: dict[date, list[dict]] = {}
+    for match in matches:
+        kickoff = uk_kickoff(match.get("utcDate", ""))
+        if kickoff:
+            by_week.setdefault(week_start_for(kickoff), []).append(match)
+
+    weeks, totals = [], {p: 0 for p in PLAYERS}
+    for index, start in enumerate(sorted(by_week)):
+        week_matches = by_week[start]
+        before = {p: {"points": v} for p, v in totals.items()}
+        week_scores = calculate_scores(week_matches)
+        for p in PLAYERS:
+            totals[p] += week_scores[p]["points"]
+        weeks.append({
+            "number": index + 1,
+            "start": start,
+            "label": week_label(start),
+            "complete": start < current_start,
+            "matches": week_matches,
+            "scores": week_scores,
+            "rank_before": rank_positions(before) if index else None,
+            "rank_after": rank_positions({p: {"points": v} for p, v in totals.items()}),
+            "giant_kills": _giant_kills(week_matches),
+            "h2h": [(a, b, week_scores[a]["points"], week_scores[b]["points"]) for a, b in h2h_pairings(index)],
+        })
+    return weeks
+
+
+def week_awards(week: dict) -> list[dict]:
+    """Awards for one week: (emoji, title, players, value) - only those somebody actually won."""
+    scores, awards = week["scores"], []
+
+    def add(emoji, title, players, value):
+        if players:
+            awards.append({"emoji": emoji, "title": title, "players": players, "value": value})
+
+    top, top_pts = _leaders(scores, "points")
+    low, low_pts = _leaders(scores, "points", lowest=True)
+    add("🏆", "Player of the Week", top, f"{top_pts} pts")
+    if low_pts != top_pts:
+        add("💩", "Bottler of the Week", low, f"{low_pts} pt{'s' if low_pts != 1 else ''}")
+    for kill in week["giant_kills"]:
+        add("🗡️", "Giant-Kill of the Week", kill["owners"], f"{kill['team']} {kill['score']} {kill['opponent']}")
+    clean, clean_n = _leaders(scores, "clean_sheets")
+    if clean_n:
+        add("🧱", "Brick Wall", clean, f"{clean_n} clean sheet{'s' if clean_n != 1 else ''}")
+    goals, goals_n = _leaders(scores, "goals")
+    if goals_n:
+        add("⚽", "Goal Machine", goals, f"{goals_n} goals")
+    if week["rank_before"]:
+        moves = {p: week["rank_before"][p] - week["rank_after"][p] for p in PLAYERS}
+        best, worst = max(moves.values()), min(moves.values())
+        if best > 0:
+            climbers = [p for p, m in moves.items() if m == best]
+            add("📈", "Biggest Climber", climbers, f"up {best} to {ordinal(week['rank_after'][climbers[0]])}")
+        if worst < 0:
+            fallers = [p for p, m in moves.items() if m == worst]
+            add("📉", "Biggest Faller", fallers, f"down {-worst} to {ordinal(week['rank_after'][fallers[0]])}")
+    return awards
+
+
+TOP_LINES = [
+    "{names} won the week with {pts} points. Insufferable.",
+    "{names} topped the week on {pts} points. Expect to hear about it.",
+    "Take a bow, {names}: {pts} points and the bragging rights.",
+    "{names} ran the show with {pts} points.",
+]
+LOW_LINES = [
+    "{names} managed {pts}. Remarkable.",
+    "{names} scraped {pts}. Thoughts and prayers.",
+    "{names} brought {pts} to the party.",
+    "{names}: {pts}. We go again.",
+]
+
+
+def week_roundup(week: dict) -> str:
+    """A couple of cheeky sentences summing up the week."""
+    scores, n = week["scores"], week["number"]
+    top, top_pts = _leaders(scores, "points")
+    low, low_pts = _leaders(scores, "points", lowest=True)
+    def names(players):
+        ordered = [get_player_display_name(p) for p in PLAYERS if p in set(players)]
+        return ordered[0] if len(ordered) == 1 else ", ".join(ordered[:-1]) + " & " + ordered[-1]
+
+    lines = [TOP_LINES[n % len(TOP_LINES)].format(names=names(top), pts=top_pts)]
+    if low_pts != top_pts:
+        lines.append(LOW_LINES[n % len(LOW_LINES)].format(
+            names=names(low), pts=f"{low_pts} point{'s' if low_pts != 1 else ''}"))
+    if week["giant_kills"]:
+        kill = week["giant_kills"][0]
+        lines.append(f"{kill['team']} beat {kill['opponent']} {kill['score']}: +3 giant-kill bonus for {names(kill['owners'])}.")
+    leaders = [p for p, r in week["rank_after"].items() if r == 1]
+    if week["rank_before"] and not any(week["rank_before"][p] == 1 for p in leaders):
+        lines.append(f"New leader: {names(leaders)} goes top of the table.")
+    return " ".join(escape(line) for line in lines)
+
+
+def h2h_table(weeks: list[dict]) -> dict[str, dict]:
+    table = {p: {"played": 0, "won": 0, "drawn": 0, "lost": 0, "points": 0} for p in PLAYERS}
+    for week in weeks:
+        if not week["complete"]:
+            continue
+        for a, b, pa, pb in week["h2h"]:
+            for me, mine, theirs in ((a, pa, pb), (b, pb, pa)):
+                row = table[me]
+                row["played"] += 1
+                if mine > theirs:
+                    row["won"] += 1; row["points"] += 3
+                elif mine == theirs:
+                    row["drawn"] += 1; row["points"] += 1
+                else:
+                    row["lost"] += 1
+    return table
+
+
+def render_awards(week: dict) -> str:
+    rows = "".join(
+        f"""
+    <div class="prize-row">
+      <span class="prize-emoji">{a['emoji']}</span>
+      <div class="prize-text">
+        <div class="prize-title">{a['title']}</div>
+        <div class="prize-holder">{"".join(f'<span class="owner">{avatar_img(p, "avatar avatar-sm")}{get_player_display_name(p)}</span>' for p in a['players'])}<span class="muted">{escape(a['value'])}</span></div>
+      </div>
+    </div>"""
+        for a in week_awards(week)
     )
+    return f"""
+  <div class="card week-card">
+    <p class="roundup">{week_roundup(week)}</p>{rows}
+  </div>"""
+
+
+def render_h2h_results(week: dict) -> str:
+    rows = []
+    for a, b, pa, pb in week["h2h"]:
+        a_cls = " h2h-win" if pa > pb else ""
+        b_cls = " h2h-win" if pb > pa else ""
+        rows.append(f"""
+    <div class="h2h-row">
+      <span class="h2h-side home{a_cls}"><span class="player-name">{get_player_display_name(a)}{avatar_img(a, "avatar avatar-sm")}</span></span>
+      <span class="match-badge">{pa}-{pb}</span>
+      <span class="h2h-side away{b_cls}"><span class="player-name">{avatar_img(b, "avatar avatar-sm")}{get_player_display_name(b)}</span></span>
+    </div>""")
+    return f'\n  <div class="card">{"".join(rows)}\n  </div>'
+
+
+def render_h2h_table(table: dict[str, dict]) -> str:
+    ordered = sorted(table.items(), key=lambda item: (item[1]["points"], item[1]["won"]), reverse=True)
+    rows = "".join(
+        f"""
+      <tr>
+        <td class="col-rank">{1 + sum(1 for o in table.values() if o['points'] > d['points'])}</td>
+        <td class="col-player"><span class="player-name">{avatar_img(p)}{get_player_display_name(p)}</span></td>
+        <td class="col-stat">{d['played']}</td>
+        <td class="col-stat">{d['won']}</td>
+        <td class="col-stat">{d['drawn']}</td>
+        <td class="col-stat">{d['lost']}</td>
+        <td class="col-pts">{d['points']}</td>
+      </tr>"""
+        for p, d in ordered
+    )
+    return f"""
+  <div class="card table-card">
+    <table class="data-table">
+      <thead><tr><th class="col-rank">#</th><th class="col-player">Player</th><th class="col-stat">P</th><th class="col-stat">W</th><th class="col-stat">D</th><th class="col-stat">L</th><th class="col-pts">Pts</th></tr></thead>
+      <tbody>{rows}
+      </tbody>
+    </table>
+    <div class="table-key">Each week you're paired with another player: more sweepstake points that week wins (3 for a win, 1 for a draw).</div>
+  </div>"""
+
+
+def render_form_page(matches: list[dict], version: str | None = None, output_path: str | None = None):
+    """This Week page (form.html): round-up and awards, head-to-heads, the week's table and past weeks."""
+    weeks = build_weeks(matches)
+    if not weeks:
+        body = '  <div class="card empty-note">No matches played yet.</div>'
+    else:
+        latest = weeks[-1]
+        status = "final" if latest["complete"] else "so far"
+        body = (
+            f'  <h2 class="section-heading">Week {latest["number"]} · {latest["label"]} · {status}</h2>'
+            + render_awards(latest)
+            + '\n  <h2 class="section-heading">Head-to-head</h2>' + render_h2h_results(latest)
+            + '\n  <h2 class="section-heading">Points this week</h2>' + render_points_table(latest["scores"], show_teams=False)
+            + '\n  <h2 class="section-heading">Head-to-head league</h2>' + render_h2h_table(h2h_table(weeks))
+        )
+        past = [w for w in reversed(weeks[:-1])]
+        if past:
+            body += '\n  <h2 class="section-heading">Past weeks</h2>'
+            for week in past:
+                body += f"""
+  <details class="card past-week">
+    <summary class="past-week-head"><span>Week {week['number']} · {week['label']}</span><span class="prize-toggle" aria-hidden="true"></span></summary>
+    {render_awards(week)}{render_h2h_results(week)}
+  </details>"""
     render_page(
         page="form.html",
-        title="Form · LSB Sweepstake",
-        heading="⚡ Form",
+        title="This Week · LSB Sweepstake",
+        heading="📅 This Week",
         body=body,
         output_path=output_path or Path(__file__).with_name("form.html"),
         version=version,
     )
+
+
+def render_week_teaser(matches: list[dict]) -> str:
+    """One line for the top of Standings: last completed week's Player of the Week."""
+    done = [w for w in build_weeks(matches) if w["complete"]]
+    if not done:
+        return ""
+    week = done[-1]
+    top, pts = _leaders(week["scores"], "points")
+    return (f'\n  <a class="card teaser" href="form.html">🏆 <strong>Player of the Week {week["number"]}:</strong> '
+            f'{escape(_names(set(top)))} · {pts} pts <span class="muted">See the round-up ›</span></a>')
+
+
+# ==========================================
+# Players page: achievement badges
+# ==========================================
+def team_results(matches: list[dict]) -> dict[str, list[tuple[int, int, bool]]]:
+    """Per team (normalised name), in date order: (scored, conceded, giant_kill)."""
+    rows: dict[str, list] = {}
+    for match in sorted(matches, key=lambda m: m.get("utcDate", "")):
+        home = match.get("homeTeam", {}).get("name", "")
+        away = match.get("awayTeam", {}).get("name", "")
+        score = match.get("score", {}).get("fullTime", {})
+        hs, as_ = score.get("home"), score.get("away")
+        if hs is None or as_ is None:
+            continue
+        for team, opp, scored, conceded in ((home, away, hs, as_), (away, home, as_, hs)):
+            gk = any(r == "giant kill" for r, _ in _score_team_in_match(team, opp, scored, conceded))
+            rows.setdefault(normalize_team_name(team), []).append((scored, conceded, gk))
+    return rows
+
+
+def _streaks(results: list[tuple[int, int, bool]], test, length: int) -> int:
+    """How many times a run of `length` games passing `test` was completed."""
+    count = run = 0
+    for r in results:
+        run = run + 1 if test(r) else 0
+        if run == length:
+            count += 1
+    return count
+
+
+BADGES = [
+    ("🗡️", "Giant Slayer", "a Pot 3/4 team beat a Pot 1 team"),
+    ("🔥", "Hat-trick", "a team won 3 in a row"),
+    ("🛡️", "Unbeaten 5", "a team went 5 games unbeaten"),
+    ("🧱", "Brick Wall", "a team kept 3 clean sheets in a row"),
+    ("🎉", "Goal Fest", "a team scored 5 or more in a game"),
+    ("🏆", "Player of the Week", "won a week"),
+    ("💩", "Bottler", "came bottom of a week"),
+]
+
+
+def player_badges(matches: list[dict]) -> dict[str, dict[str, int]]:
+    """Badge counts per player for the season so far."""
+    by_team = team_results(matches)
+    weeks = [w for w in build_weeks(matches) if w["complete"]]
+    badges = {}
+    for player, teams in PLAYERS.items():
+        counts = {name: 0 for _, name, _ in BADGES}
+        for team in teams:
+            res = by_team.get(normalize_team_name(team), [])
+            counts["Giant Slayer"] += sum(1 for r in res if r[2])
+            counts["Hat-trick"] += _streaks(res, lambda r: r[0] > r[1], 3)
+            counts["Unbeaten 5"] += _streaks(res, lambda r: r[0] >= r[1], 5)
+            counts["Brick Wall"] += _streaks(res, lambda r: r[1] == 0, 3)
+            counts["Goal Fest"] += sum(1 for r in res if r[0] >= 5)
+        for week in weeks:
+            top, top_pts = _leaders(week["scores"], "points")
+            low, low_pts = _leaders(week["scores"], "points", lowest=True)
+            counts["Player of the Week"] += player in top
+            counts["Bottler"] += player in low and low_pts != top_pts
+        badges[player] = counts
+    return badges
+
+
+def render_badges(counts: dict[str, int]) -> str:
+    chips = "".join(
+        f'<span class="badge" title="{escape(desc)}">{emoji} {name}{f" ×{counts[name]}" if counts[name] > 1 else ""}</span>'
+        for emoji, name, desc in BADGES
+        if counts.get(name)
+    )
+    chips = chips or '<span class="muted">No badges yet</span>'
+    return f'\n    <div class="badges">{chips}</div>'
 
 
 # ==========================================
@@ -940,7 +1281,8 @@ def get_team_pot(team_name: str) -> str:
     return ""
 
 
-def render_players_page(version: str | None = None, output_path: str | None = None):
+def render_players_page(version: str | None = None, output_path: str | None = None, matches: list[dict] | None = None):
+    badges = player_badges(matches or [])
     cards = []
     for player, teams in PLAYERS.items():
         team_rows = "".join(
@@ -953,7 +1295,7 @@ def render_players_page(version: str | None = None, output_path: str | None = No
   <div class="card player-card">
     <div class="player-card-head">{avatar_img(player, "avatar avatar-lg")}<span class="player-name">{get_player_display_name(player)}</span></div>
     <div class="team-list">{team_rows}
-    </div>
+    </div>{render_badges(badges[player])}
   </div>"""
         )
     render_page(
@@ -1475,7 +1817,7 @@ if __name__ == "__main__":
     scores = calculate_scores(matches)
     render_html(scores, matches, version=next_version)
     render_form_page(matches, version=next_version)
-    render_players_page(version=next_version)
+    render_players_page(version=next_version, matches=matches)
     render_latest_results_page(matches, version=next_version)
     render_upcoming_fixtures_page(version=next_version, scores=scores)
     render_prizes_page(matches, scores, version=next_version)
