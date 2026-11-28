@@ -206,9 +206,6 @@ KEEPY_UPPY = """
 # Optional extra HTML shown under the menu on every page (e.g. a celebration banner).
 # fetch_and_score.py sets this before building the pages.
 SITE_BANNER = ""
-# The red "still unpaid" strip: shown on every page except those listed here.
-SHAME_BANNER = ""
-SHAME_BANNER_SKIP_PAGES = {"index.html"}  # keep Standings clean
 
 
 def render_page(
@@ -230,7 +227,7 @@ def render_page(
   <link rel="stylesheet" href="{stylesheet_href()}">
 </head>
 <body>
-  {render_topbar(page)}{SITE_BANNER}{"" if page in SHAME_BANNER_SKIP_PAGES else SHAME_BANNER}
+  {render_topbar(page)}{SITE_BANNER}
   <main>
   <h1 class="page-title visually-hidden">{heading}</h1>
 {body}

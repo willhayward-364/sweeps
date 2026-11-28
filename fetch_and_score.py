@@ -1746,57 +1746,6 @@ def shame_level(days: int) -> str:
     return [label for threshold, label in SHAME_LEVELS if days >= threshold][-1]
 
 
-def render_shame_ticker(today: date | None = None) -> str:
-    """Red warning strip on every page while anyone is unpaid (can be swiped away for a day)."""
-    if not UNPAID_SUBS:
-        return ""
-    days = days_unpaid(today)
-    names = " & ".join(get_player_display_name(p) for p in UNPAID_SUBS)
-    return f"""
-  <div class="shame-ticker" data-dismiss-day="1">
-    <a href="shame.html">🚨 <strong>Still unpaid:</strong> {escape(names)} · {days} days · <strong>{escape(shame_level(days))}</strong></a>
-    <button type="button" class="celebrate-close" aria-label="Dismiss for today">✕</button>
-  </div>"""
-
-
-SHAME_TICKER_SCRIPT = """
-  <script>
-    // The unpaid strip can be swiped away or closed, but only until tomorrow.
-    (function () {
-      var KEY = "shameTickerHiddenOn";
-      function today() { return new Date().toISOString().slice(0, 10); }
-      function init() {
-        var strip = document.querySelector(".shame-ticker");
-        if (!strip || strip.dataset.ready) return;
-        strip.dataset.ready = "1";
-        try { if (localStorage.getItem(KEY) === today()) { strip.remove(); return; } } catch (e) {}
-        function hide(dir) {
-          try { localStorage.setItem(KEY, today()); } catch (e) {}
-          strip.style.transition = "transform 0.25s ease, opacity 0.25s ease";
-          strip.style.transform = "translateX(" + (dir || 1) * 110 + "%)";
-          strip.style.opacity = "0";
-          setTimeout(function () { strip.remove(); }, 250);
-        }
-        strip.querySelector(".celebrate-close").addEventListener("click", function () { hide(1); });
-        var x0 = null, dx = 0;
-        strip.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; dx = 0; strip.style.transition = "none"; }, { passive: true });
-        strip.addEventListener("touchmove", function (e) {
-          if (x0 === null) return;
-          dx = e.touches[0].clientX - x0;
-          strip.style.transform = "translateX(" + dx + "px)";
-        }, { passive: true });
-        strip.addEventListener("touchend", function () {
-          if (x0 === null) return;
-          x0 = null;
-          if (Math.abs(dx) > 80) { hide(dx > 0 ? 1 : -1); return; }
-          strip.style.transition = "transform 0.2s ease"; strip.style.transform = "";
-        });
-      }
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-    })();
-  </script>"""
-
-
 def unpaid_marker(player: str) -> str:
     return '<span class="unpaid-flag" title="Subs unpaid">🚨</span>' if player in UNPAID_SUBS else ""
 
@@ -1908,9 +1857,6 @@ if __name__ == "__main__":
     import layout
     banner = render_celebration_banner()
     layout.SITE_BANNER = (banner + CELEBRATION_SCRIPT if banner else "")
-    # ...and a red "still unpaid" strip while anyone owes subs
-    ticker = render_shame_ticker()
-    layout.SHAME_BANNER = ticker + SHAME_TICKER_SCRIPT if ticker else ""
 
     # 4. Scoring and page generation
     scores = calculate_scores(matches)

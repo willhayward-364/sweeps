@@ -1271,23 +1271,6 @@ tr.breakdown td {
   pointer-events: none;
 }
 
-/* Red "still unpaid" strip on every page */
-.shame-ticker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 8px;
-  padding: 7px 10px;
-  border-radius: var(--radius);
-  background: repeating-linear-gradient(135deg, #b3261e 0 14px, #8f1d17 14px 28px);
-  color: #fff;
-  font-size: var(--fs-small);
-  touch-action: pan-y;
-  user-select: none;
-}
-
-.shame-ticker a { flex: 1; color: inherit; text-decoration: none; }
-.shame-ticker .celebrate-close { color: #fff; background: rgba(0, 0, 0, 0.25); }
 
 /* Unpaid siren sits on the corner of the player's photo so the table doesn't get wider */
 .data-table .player-name { position: relative; }

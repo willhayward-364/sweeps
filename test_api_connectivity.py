@@ -345,7 +345,7 @@ def test_fixture_highlights():
 
 
 def test_paid_celebration_lasts_48_hours():
-    from datetime import datetime, timedelta, timezone
+    from datetime import timedelta
     paid = module.RECENTLY_PAID["Player F"]
     assert module.active_celebrations(paid + timedelta(hours=1))
     assert "legend" in module.render_celebration_banner(paid + timedelta(hours=47))
@@ -405,14 +405,12 @@ def test_badges_from_streaks():
 
 
 def test_shame_escalates_with_days():
-    from datetime import date, timedelta
+    from datetime import timedelta
     since = module.UNPAID_SINCE
     assert module.shame_level(module.days_unpaid(since + timedelta(days=3))) == "UNPAID"
     assert module.shame_level(module.days_unpaid(since + timedelta(days=10))) == "OVERDUE"
     assert module.shame_level(module.days_unpaid(since + timedelta(days=20))) == "NAMED & SHAMED"
     assert module.shame_level(module.days_unpaid(since + timedelta(days=40))) == "BAILIFFS SENT"
-    ticker = module.render_shame_ticker(since + timedelta(days=27))
-    assert "Keano &amp; Robin" in ticker and "27 days" in ticker and "NAMED &amp; SHAMED" in ticker
 
 
 def test_latest_results_page_renders_team_crests():
