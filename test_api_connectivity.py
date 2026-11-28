@@ -409,10 +409,10 @@ def test_shame_escalates_with_days():
     since = module.UNPAID_SINCE
     assert module.shame_level(module.days_unpaid(since + timedelta(days=3))) == "UNPAID"
     assert module.shame_level(module.days_unpaid(since + timedelta(days=10))) == "OVERDUE"
-    assert module.shame_level(module.days_unpaid(since + timedelta(days=20))) == "FINAL DEMAND"
+    assert module.shame_level(module.days_unpaid(since + timedelta(days=20))) == "NAMED & SHAMED"
     assert module.shame_level(module.days_unpaid(since + timedelta(days=40))) == "BAILIFFS SENT"
     ticker = module.render_shame_ticker(since + timedelta(days=27))
-    assert "Keano &amp; Robin" in ticker and "27 days" in ticker and "FINAL DEMAND" in ticker
+    assert "Keano &amp; Robin" in ticker and "27 days" in ticker and "NAMED &amp; SHAMED" in ticker
 
 
 def test_latest_results_page_renders_team_crests():

@@ -1720,7 +1720,7 @@ CELEBRATION_SCRIPT = """
 SHAME_LEVELS = [
     (0, "UNPAID"),
     (7, "OVERDUE"),
-    (14, "FINAL DEMAND"),
+    (14, "NAMED & SHAMED"),
     (28, "BAILIFFS SENT"),
 ]
 WANTED_CRIMES = [
@@ -1754,7 +1754,7 @@ def render_shame_ticker(today: date | None = None) -> str:
     names = " & ".join(get_player_display_name(p) for p in UNPAID_SUBS)
     return f"""
   <div class="shame-ticker" data-dismiss-day="1">
-    <a href="shame.html">🚨 <strong>Still unpaid:</strong> {escape(names)} · {days} days · <strong>{shame_level(days)}</strong></a>
+    <a href="shame.html">🚨 <strong>Still unpaid:</strong> {escape(names)} · {days} days · <strong>{escape(shame_level(days))}</strong></a>
     <button type="button" class="celebrate-close" aria-label="Dismiss for today">✕</button>
   </div>"""
 
@@ -1825,7 +1825,7 @@ def render_shame_page(scores: dict | None = None, version: str | None = None, ou
     <div class="wanted-line">Last seen: {escape(LAST_SEEN[i % len(LAST_SEEN)])}</div>
     {points_note}
     <div class="wanted-reward">REWARD: his subs</div>
-    <span class="wanted-stamp">{level}</span>
+    <span class="wanted-stamp">{escape(level)}</span>
   </div>"""
             )
         body = (
