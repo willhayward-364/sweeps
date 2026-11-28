@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hall of Shame · LSB Sweepstake</title>
-  <link rel="stylesheet" href="style.css?v=8ce02460">
+  <link rel="stylesheet" href="style.css?v=04e83bc5">
 </head>
 <body>
   
@@ -57,35 +57,76 @@
       });
     })();
   </script>
+  <div class="shame-ticker" data-dismiss-day="1">
+    <a href="shame.html">🚨 <strong>Still unpaid:</strong> Keano &amp; Robin · 27 days · <strong>FINAL DEMAND</strong></a>
+    <button type="button" class="celebrate-close" aria-label="Dismiss for today">✕</button>
+  </div>
+  <script>
+    // The unpaid strip can be swiped away or closed, but only until tomorrow.
+    (function () {
+      var KEY = "shameTickerHiddenOn";
+      function today() { return new Date().toISOString().slice(0, 10); }
+      function init() {
+        var strip = document.querySelector(".shame-ticker");
+        if (!strip || strip.dataset.ready) return;
+        strip.dataset.ready = "1";
+        try { if (localStorage.getItem(KEY) === today()) { strip.remove(); return; } } catch (e) {}
+        function hide(dir) {
+          try { localStorage.setItem(KEY, today()); } catch (e) {}
+          strip.style.transition = "transform 0.25s ease, opacity 0.25s ease";
+          strip.style.transform = "translateX(" + (dir || 1) * 110 + "%)";
+          strip.style.opacity = "0";
+          setTimeout(function () { strip.remove(); }, 250);
+        }
+        strip.querySelector(".celebrate-close").addEventListener("click", function () { hide(1); });
+        var x0 = null, dx = 0;
+        strip.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; dx = 0; strip.style.transition = "none"; }, { passive: true });
+        strip.addEventListener("touchmove", function (e) {
+          if (x0 === null) return;
+          dx = e.touches[0].clientX - x0;
+          strip.style.transform = "translateX(" + dx + "px)";
+        }, { passive: true });
+        strip.addEventListener("touchend", function () {
+          if (x0 === null) return;
+          x0 = null;
+          if (Math.abs(dx) > 80) { hide(dx > 0 ? 1 : -1); return; }
+          strip.style.transition = "transform 0.2s ease"; strip.style.transform = "";
+        });
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+    })();
+  </script>
   <main>
   <h1 class="page-title visually-hidden">🙈 Hall of Shame</h1>
-  <h2 class="section-heading">Subs outstanding</h2>
-  <div class="card shame-card">
-    <div class="shame-head">
-      <img class="avatar avatar-lg shame-avatar" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">
-      <div class="shame-text">
-        <span class="player-name">Keano</span>
-        <span class="shame-line">Finds time to check the table. Not to pay.</span>
-      </div>
-      <span class="shame-stamp">UNPAID</span>
-    </div>
-    <span class="muted">77 pts and counting</span>
+  <h2 class="section-heading">Subs outstanding · 27 days and counting</h2>
+  <div class="wanted-grid">
+  <div class="card wanted-card">
+    <div class="wanted-title">WANTED</div>
+    <div class="wanted-sub">Crimes against the kitty</div>
+    <img class="avatar wanted-photo" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">
+    <div class="wanted-name">KEANO</div>
+    <div class="wanted-line">Days on the run: <strong>27</strong></div>
+    <div class="wanted-line">Last seen: checking the league table, again</div>
+    <div class="wanted-line">Still happily collecting <strong>77 points</strong></div>
+    <div class="wanted-reward">REWARD: his subs</div>
+    <span class="wanted-stamp">FINAL DEMAND</span>
   </div>
-  <div class="card shame-card">
-    <div class="shame-head">
-      <img class="avatar avatar-lg shame-avatar" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">
-      <div class="shame-text">
-        <span class="player-name">Robin</span>
-        <span class="shame-line">Says the money's "on its way". So was Christmas.</span>
-      </div>
-      <span class="shame-stamp">UNPAID</span>
-    </div>
-    <span class="muted">92 pts and counting</span>
+  <div class="card wanted-card">
+    <div class="wanted-title">WANTED</div>
+    <div class="wanted-sub">Grand theft sweepstake</div>
+    <img class="avatar wanted-photo" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">
+    <div class="wanted-name">ROBIN</div>
+    <div class="wanted-line">Days on the run: <strong>27</strong></div>
+    <div class="wanted-line">Last seen: at the bar. Not buying.</div>
+    <div class="wanted-line">Still happily collecting <strong>92 points</strong></div>
+    <div class="wanted-reward">REWARD: his subs</div>
+    <span class="wanted-stamp">FINAL DEMAND</span>
   </div>
-  <p class="table-key">Paid up? Get your name off this page by settling with the treasurer.</p>
+  </div>
+  <p class="table-key">Pay the treasurer and your poster comes down. Simple as that.</p>
   </main>
   <footer class="site-footer">
-    <div class="version-banner">Version <strong>v2.0.0</strong> &nbsp;•&nbsp; Run <strong>#277</strong> &nbsp;•&nbsp; Last deployed <strong>2026-11-28 11:32:18 UTC</strong> &nbsp;•&nbsp; API last fetched <strong>2026-11-28 11:32:18 UTC</strong></div>
+    <div class="version-banner">Version <strong>v2.0.0</strong> &nbsp;•&nbsp; Run <strong>#278</strong> &nbsp;•&nbsp; Last deployed <strong>2026-11-28 11:39:39 UTC</strong> &nbsp;•&nbsp; API last fetched <strong>2026-11-28 11:39:39 UTC</strong></div>
     <button type="button" class="egg-ball" aria-label="Play keepy-uppy">⚽</button>
   </footer>
   <div class="game-overlay" hidden>

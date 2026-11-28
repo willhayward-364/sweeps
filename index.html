@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Standings · LSB Sweepstake</title>
-  <link rel="stylesheet" href="style.css?v=8ce02460">
+  <link rel="stylesheet" href="style.css?v=04e83bc5">
 </head>
 <body>
   
@@ -55,6 +55,45 @@
           try { sessionStorage.setItem("spursLogo", active ? "1" : "0"); } catch (e) {}
         }
       });
+    })();
+  </script>
+  <div class="shame-ticker" data-dismiss-day="1">
+    <a href="shame.html">🚨 <strong>Still unpaid:</strong> Keano &amp; Robin · 27 days · <strong>FINAL DEMAND</strong></a>
+    <button type="button" class="celebrate-close" aria-label="Dismiss for today">✕</button>
+  </div>
+  <script>
+    // The unpaid strip can be swiped away or closed, but only until tomorrow.
+    (function () {
+      var KEY = "shameTickerHiddenOn";
+      function today() { return new Date().toISOString().slice(0, 10); }
+      function init() {
+        var strip = document.querySelector(".shame-ticker");
+        if (!strip || strip.dataset.ready) return;
+        strip.dataset.ready = "1";
+        try { if (localStorage.getItem(KEY) === today()) { strip.remove(); return; } } catch (e) {}
+        function hide(dir) {
+          try { localStorage.setItem(KEY, today()); } catch (e) {}
+          strip.style.transition = "transform 0.25s ease, opacity 0.25s ease";
+          strip.style.transform = "translateX(" + (dir || 1) * 110 + "%)";
+          strip.style.opacity = "0";
+          setTimeout(function () { strip.remove(); }, 250);
+        }
+        strip.querySelector(".celebrate-close").addEventListener("click", function () { hide(1); });
+        var x0 = null, dx = 0;
+        strip.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; dx = 0; strip.style.transition = "none"; }, { passive: true });
+        strip.addEventListener("touchmove", function (e) {
+          if (x0 === null) return;
+          dx = e.touches[0].clientX - x0;
+          strip.style.transform = "translateX(" + dx + "px)";
+        }, { passive: true });
+        strip.addEventListener("touchend", function () {
+          if (x0 === null) return;
+          x0 = null;
+          if (Math.abs(dx) > 80) { hide(dx > 0 ? 1 : -1); return; }
+          strip.style.transition = "transform 0.2s ease"; strip.style.transform = "";
+        });
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
     })();
   </script>
   <main>
@@ -120,7 +159,7 @@
       </tr>
       <tr data-player="Player E">
         <td class="col-rank">2</td>
-        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span></td>
+        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin <span class="unpaid-flag" title="Subs unpaid">🚨</span></span></td>
         <td class="col-teams"><img class="crest" src="images/crests/england_arsenal.football-logos.cc.png" alt="Arsenal" title="Arsenal" loading="lazy"><img class="crest" src="images/crests/england_fulham.football-logos.cc.png" alt="Fulham" title="Fulham" loading="lazy"><img class="crest" src="images/crests/england_nottingham-forest.football-logos.cc.png" alt="Nottingham Forest" title="Nottingham Forest" loading="lazy"><img class="crest" src="images/crests/england_hull-city.football-logos.cc.png" alt="Hull City" title="Hull City" loading="lazy"></td>
         <td class="col-stat">45</td>
         <td class="col-stat">17</td>
@@ -140,7 +179,7 @@
       </tr>
       <tr data-player="Player B">
         <td class="col-rank">4</td>
-        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span></td>
+        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano <span class="unpaid-flag" title="Subs unpaid">🚨</span></span></td>
         <td class="col-teams"><img class="crest" src="images/crests/england_manchester-city.football-logos.cc.png" alt="Manchester City" title="Manchester City" loading="lazy"><img class="crest" src="images/crests/england_aston-villa.football-logos.cc.png" alt="Aston Villa" title="Aston Villa" loading="lazy"><img class="crest" src="images/crests/england_sunderland.football-logos.cc.png" alt="Sunderland" title="Sunderland" loading="lazy"><img class="crest" src="images/crests/england_ipswich.football-logos.cc.png" alt="Ipswich Town" title="Ipswich Town" loading="lazy"></td>
         <td class="col-stat">44</td>
         <td class="col-stat">15</td>
@@ -285,7 +324,7 @@
   </div>
   </main>
   <footer class="site-footer">
-    <div class="version-banner">Version <strong>v2.0.0</strong> &nbsp;•&nbsp; Run <strong>#277</strong> &nbsp;•&nbsp; Last deployed <strong>2026-11-28 11:32:18 UTC</strong> &nbsp;•&nbsp; API last fetched <strong>2026-11-28 11:32:18 UTC</strong></div>
+    <div class="version-banner">Version <strong>v2.0.0</strong> &nbsp;•&nbsp; Run <strong>#278</strong> &nbsp;•&nbsp; Last deployed <strong>2026-11-28 11:39:39 UTC</strong> &nbsp;•&nbsp; API last fetched <strong>2026-11-28 11:39:39 UTC</strong></div>
     <button type="button" class="egg-ball" aria-label="Play keepy-uppy">⚽</button>
   </footer>
   <div class="game-overlay" hidden>
