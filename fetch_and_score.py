@@ -1798,7 +1798,7 @@ SHAME_TICKER_SCRIPT = """
 
 
 def unpaid_marker(player: str) -> str:
-    return ' <span class="unpaid-flag" title="Subs unpaid">🚨</span>' if player in UNPAID_SUBS else ""
+    return '<span class="unpaid-flag" title="Subs unpaid">🚨</span>' if player in UNPAID_SUBS else ""
 
 
 def render_shame_page(scores: dict | None = None, version: str | None = None, output_path: str | None = None):

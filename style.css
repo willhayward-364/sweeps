@@ -1289,4 +1289,13 @@ tr.breakdown td {
 .shame-ticker a { flex: 1; color: inherit; text-decoration: none; }
 .shame-ticker .celebrate-close { color: #fff; background: rgba(0, 0, 0, 0.25); }
 
-.unpaid-flag { font-size: 0.8em; }
+/* Unpaid siren sits on the corner of the player's photo so the table doesn't get wider */
+.data-table .player-name { position: relative; }
+.unpaid-flag {
+  position: absolute;
+  left: 14px;
+  top: -7px;
+  font-size: 0.7rem;
+  line-height: 1;
+  pointer-events: none;
+}
