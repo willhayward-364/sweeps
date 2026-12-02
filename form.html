@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Form · LSB Sweepstake</title>
-  <link rel="stylesheet" href="style.css?v=1f42002e">
+  <title>This Week · LSB Sweepstake</title>
+  <link rel="stylesheet" href="style.css?v=3ccd1c71">
 </head>
 <body>
   
@@ -15,7 +15,7 @@
     </div>
     <nav class="nav-links">
       <a href="index.html" class="nav-btn">Standings</a>
-      <a href="form.html" class="nav-btn active" aria-current="page">Form</a>
+      <a href="form.html" class="nav-btn active" aria-current="page">This Week</a>
       <a href="players.html" class="nav-btn">Players</a>
       <a href="latest_results.html" class="nav-btn">Results</a>
       <a href="upcoming_fixtures.html" class="nav-btn">Fixtures</a>
@@ -58,8 +58,51 @@
     })();
   </script>
   <main>
-  <h1 class="page-title visually-hidden">⚡ Form</h1>
-  <h2 class="section-heading">Last 7 days</h2>
+  <h1 class="page-title visually-hidden">📅 This Week</h1>
+  <h2 class="section-heading">Week 13 · Tue 1 Dec – Mon 7 Dec · so far</h2>
+  <div class="card week-card">
+    <p class="roundup">So far Rich leads the week on 4 points.</p>
+    <div class="prize-row">
+      <span class="prize-emoji">🏆</span>
+      <div class="prize-text">
+        <div class="prize-title">Player of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="muted">4 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🧱</span>
+      <div class="prize-text">
+        <div class="prize-title">Brick Wall</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="muted">1 clean sheet</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">⚽</span>
+      <div class="prize-text">
+        <div class="prize-title">Goal Machine</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="muted">2 goals</span></div>
+      </div>
+    </div>
+  </div>
+  <h2 class="section-heading">Head-to-head</h2>
+  <div class="card">
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">364<img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">0-0</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">Rich<img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">4-0</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">Robin<img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">0-0</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span></span>
+    </div>
+  </div>
+  <h2 class="section-heading">Points this week</h2>
   <div class="card table-card">
     <table class="data-table">
       <thead>
@@ -79,76 +122,932 @@
       <tr data-player="Player D">
         <td class="col-rank">1</td>
         <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span></td>
-        <td class="col-stat">6</td>
-        <td class="col-stat">3</td>
-        <td class="col-stat">1</td>
-        <td class="col-stat">3</td>
+        <td class="col-stat">2</td>
         <td class="col-stat">1</td>
         <td class="col-stat">0</td>
-        <td class="col-pts">14</td>
+        <td class="col-stat">1</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-pts">4</td>
+      </tr>
+      <tr data-player="Player A">
+        <td class="col-rank">2</td>
+        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span></td>
+        <td class="col-stat">1</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-pts">0</td>
+      </tr>
+      <tr data-player="Player B">
+        <td class="col-rank">2</td>
+        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano<span class="unpaid-flag" title="Subs unpaid">🚨</span></span></td>
+        <td class="col-stat">1</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-pts">0</td>
+      </tr>
+      <tr data-player="Player C">
+        <td class="col-rank">2</td>
+        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span></td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-pts">0</td>
       </tr>
       <tr data-player="Player E">
         <td class="col-rank">2</td>
-        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span></td>
-        <td class="col-stat">4</td>
-        <td class="col-stat">2</td>
-        <td class="col-stat">1</td>
+        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin<span class="unpaid-flag" title="Subs unpaid">🚨</span></span></td>
         <td class="col-stat">0</td>
-        <td class="col-stat">2</td>
-        <td class="col-stat">1</td>
-        <td class="col-pts">12</td>
-      </tr>
-      <tr data-player="Player A">
-        <td class="col-rank">3</td>
-        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span></td>
-        <td class="col-stat">5</td>
-        <td class="col-stat">2</td>
-        <td class="col-stat">2</td>
-        <td class="col-stat">1</td>
-        <td class="col-stat">1</td>
         <td class="col-stat">0</td>
-        <td class="col-pts">10</td>
-      </tr>
-      <tr data-player="Player C">
-        <td class="col-rank">4</td>
-        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span></td>
-        <td class="col-stat">4</td>
-        <td class="col-stat">2</td>
         <td class="col-stat">0</td>
-        <td class="col-stat">1</td>
-        <td class="col-stat">1</td>
         <td class="col-stat">0</td>
-        <td class="col-pts">8</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-pts">0</td>
       </tr>
       <tr data-player="Player F">
-        <td class="col-rank">5</td>
+        <td class="col-rank">2</td>
         <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span></td>
-        <td class="col-stat">4</td>
-        <td class="col-stat">1</td>
-        <td class="col-stat">1</td>
-        <td class="col-stat">0</td>
-        <td class="col-stat">1</td>
-        <td class="col-stat">0</td>
-        <td class="col-pts">5</td>
-      </tr>
-      <tr data-player="Player B">
-        <td class="col-rank">6</td>
-        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span></td>
-        <td class="col-stat">5</td>
-        <td class="col-stat">0</td>
-        <td class="col-stat">3</td>
         <td class="col-stat">0</td>
         <td class="col-stat">0</td>
         <td class="col-stat">0</td>
-        <td class="col-pts">3</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">0</td>
+        <td class="col-pts">0</td>
       </tr>
       </tbody>
     </table>
     <div class="table-key">P played · W wins · D draws · CS clean sheets · GF goal feasts · GK giant kills</div>
   </div>
+  <h2 class="section-heading">Head-to-head league</h2>
+  <div class="card table-card">
+    <table class="data-table">
+      <thead><tr><th class="col-rank">#</th><th class="col-player">Player</th><th class="col-stat">P</th><th class="col-stat">W</th><th class="col-stat">D</th><th class="col-stat">L</th><th class="col-pts">Pts</th></tr></thead>
+      <tbody>
+      <tr>
+        <td class="col-rank">1</td>
+        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span></td>
+        <td class="col-stat">12</td>
+        <td class="col-stat">9</td>
+        <td class="col-stat">0</td>
+        <td class="col-stat">3</td>
+        <td class="col-pts">27</td>
+      </tr>
+      <tr>
+        <td class="col-rank">2</td>
+        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span></td>
+        <td class="col-stat">12</td>
+        <td class="col-stat">6</td>
+        <td class="col-stat">1</td>
+        <td class="col-stat">5</td>
+        <td class="col-pts">19</td>
+      </tr>
+      <tr>
+        <td class="col-rank">2</td>
+        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span></td>
+        <td class="col-stat">12</td>
+        <td class="col-stat">6</td>
+        <td class="col-stat">1</td>
+        <td class="col-stat">5</td>
+        <td class="col-pts">19</td>
+      </tr>
+      <tr>
+        <td class="col-rank">4</td>
+        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span></td>
+        <td class="col-stat">12</td>
+        <td class="col-stat">5</td>
+        <td class="col-stat">2</td>
+        <td class="col-stat">5</td>
+        <td class="col-pts">17</td>
+      </tr>
+      <tr>
+        <td class="col-rank">5</td>
+        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span></td>
+        <td class="col-stat">12</td>
+        <td class="col-stat">3</td>
+        <td class="col-stat">3</td>
+        <td class="col-stat">6</td>
+        <td class="col-pts">12</td>
+      </tr>
+      <tr>
+        <td class="col-rank">6</td>
+        <td class="col-player"><span class="player-name"><img class="avatar" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span></td>
+        <td class="col-stat">12</td>
+        <td class="col-stat">3</td>
+        <td class="col-stat">1</td>
+        <td class="col-stat">8</td>
+        <td class="col-pts">10</td>
+      </tr>
+      </tbody>
+    </table>
+    <div class="table-key">Each week you're paired with another player: more sweepstake points that week wins (3 for a win, 1 for a draw).</div>
+  </div>
+  <h2 class="section-heading">Past weeks</h2>
+  <details class="card past-week">
+    <summary class="past-week-head"><span>Week 12 · Tue 24 Nov – Mon 30 Nov</span><span class="prize-toggle" aria-hidden="true"></span></summary>
+    
+  <div class="card week-card">
+    <p class="roundup">Robin won the week with 12 points. Insufferable. Keano managed 3 points. Remarkable. Nottingham Forest beat Chelsea 3-2: +3 giant-kill bonus for Robin.</p>
+    <div class="prize-row">
+      <span class="prize-emoji">🏆</span>
+      <div class="prize-text">
+        <div class="prize-title">Player of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span><span class="muted">12 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">💩</span>
+      <div class="prize-text">
+        <div class="prize-title">Bottler of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="muted">3 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🗡️</span>
+      <div class="prize-text">
+        <div class="prize-title">Giant-Kill of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span><span class="muted">Nottingham Forest 3-2 Chelsea</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🧱</span>
+      <div class="prize-text">
+        <div class="prize-title">Brick Wall</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="muted">2 clean sheets</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">⚽</span>
+      <div class="prize-text">
+        <div class="prize-title">Goal Machine</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span><span class="muted">9 goals</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📈</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Climber</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="muted">up 1 to 1st</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📉</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Faller</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="muted">down 1 to 5th</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">364<img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">10-3</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">Dookie<img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">8-5</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">Rich<img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">10-12</span>
+      <span class="h2h-side away h2h-win"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span></span>
+    </div>
+  </div>
+  </details>
+  <details class="card past-week">
+    <summary class="past-week-head"><span>Week 11 · Tue 17 Nov – Mon 23 Nov</span><span class="prize-toggle" aria-hidden="true"></span></summary>
+    
+  <div class="card week-card">
+    <p class="roundup">364 ran the show with 16 points. Davey: 4 points. We go again. Leeds United beat Chelsea 4-1: +3 giant-kill bonus for 364.</p>
+    <div class="prize-row">
+      <span class="prize-emoji">🏆</span>
+      <div class="prize-text">
+        <div class="prize-title">Player of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="muted">16 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">💩</span>
+      <div class="prize-text">
+        <div class="prize-title">Bottler of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">4 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🗡️</span>
+      <div class="prize-text">
+        <div class="prize-title">Giant-Kill of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="muted">Leeds United 4-1 Chelsea</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🧱</span>
+      <div class="prize-text">
+        <div class="prize-title">Brick Wall</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="muted">2 clean sheets</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">⚽</span>
+      <div class="prize-text">
+        <div class="prize-title">Goal Machine</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="muted">10 goals</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📈</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Climber</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="muted">up 1 to 2nd</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📉</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Faller</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span><span class="muted">down 1 to 3rd</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">364<img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">16-4</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">Keano<img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">5-6</span>
+      <span class="h2h-side away h2h-win"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">Dookie<img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">5-13</span>
+      <span class="h2h-side away h2h-win"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span></span>
+    </div>
+  </div>
+  </details>
+  <details class="card past-week">
+    <summary class="past-week-head"><span>Week 10 · Tue 3 Nov – Mon 9 Nov</span><span class="prize-toggle" aria-hidden="true"></span></summary>
+    
+  <div class="card week-card">
+    <p class="roundup">Take a bow, 364: 14 points and the bragging rights. Rich brought 0 points to the party. Leeds United beat Tottenham Hotspur 1-0: +3 giant-kill bonus for 364.</p>
+    <div class="prize-row">
+      <span class="prize-emoji">🏆</span>
+      <div class="prize-text">
+        <div class="prize-title">Player of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="muted">14 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">💩</span>
+      <div class="prize-text">
+        <div class="prize-title">Bottler of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="muted">0 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🗡️</span>
+      <div class="prize-text">
+        <div class="prize-title">Giant-Kill of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="muted">Leeds United 1-0 Tottenham Hotspur</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🗡️</span>
+      <div class="prize-text">
+        <div class="prize-title">Giant-Kill of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span><span class="muted">Nottingham Forest 3-1 Manchester City</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🗡️</span>
+      <div class="prize-text">
+        <div class="prize-title">Giant-Kill of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="muted">Sunderland 1-0 Chelsea</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🧱</span>
+      <div class="prize-text">
+        <div class="prize-title">Brick Wall</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">1 clean sheet</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">⚽</span>
+      <div class="prize-text">
+        <div class="prize-title">Goal Machine</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="muted">7 goals</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📈</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Climber</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="muted">up 1 to 3rd</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📉</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Faller</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="muted">down 1 to 4th</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">364<img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">14-12</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">Davey<img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">8-0</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">Keano<img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">9-3</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span></span>
+    </div>
+  </div>
+  </details>
+  <details class="card past-week">
+    <summary class="past-week-head"><span>Week 9 · Tue 27 Oct – Mon 2 Nov</span><span class="prize-toggle" aria-hidden="true"></span></summary>
+    
+  <div class="card week-card">
+    <p class="roundup">Rich &amp; Davey topped the week on 13 points. Expect to hear about it. Dookie scraped 1 point. Thoughts and prayers.</p>
+    <div class="prize-row">
+      <span class="prize-emoji">🏆</span>
+      <div class="prize-text">
+        <div class="prize-title">Player of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">13 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">💩</span>
+      <div class="prize-text">
+        <div class="prize-title">Bottler of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span><span class="muted">1 pt</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🧱</span>
+      <div class="prize-text">
+        <div class="prize-title">Brick Wall</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">3 clean sheets</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">⚽</span>
+      <div class="prize-text">
+        <div class="prize-title">Goal Machine</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="muted">9 goals</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📉</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Faller</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span><span class="muted">down 1 to 3rd</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">364<img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">5-13</span>
+      <span class="h2h-side away h2h-win"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">Robin<img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">6-1</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">Davey<img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">13-2</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span></span>
+    </div>
+  </div>
+  </details>
+  <details class="card past-week">
+    <summary class="past-week-head"><span>Week 8 · Tue 20 Oct – Mon 26 Oct</span><span class="prize-toggle" aria-hidden="true"></span></summary>
+    
+  <div class="card week-card">
+    <p class="roundup">364 won the week with 12 points. Insufferable. Davey managed 1 point. Remarkable.</p>
+    <div class="prize-row">
+      <span class="prize-emoji">🏆</span>
+      <div class="prize-text">
+        <div class="prize-title">Player of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="muted">12 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">💩</span>
+      <div class="prize-text">
+        <div class="prize-title">Bottler of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">1 pt</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🧱</span>
+      <div class="prize-text">
+        <div class="prize-title">Brick Wall</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="muted">3 clean sheets</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">⚽</span>
+      <div class="prize-text">
+        <div class="prize-title">Goal Machine</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="muted">6 goals</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📈</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Climber</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span><span class="muted">up 1 to 5th</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">364<img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">12-5</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">Rich<img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">6-6</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">Robin<img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">10-1</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span></span>
+    </div>
+  </div>
+  </details>
+  <details class="card past-week">
+    <summary class="past-week-head"><span>Week 7 · Tue 13 Oct – Mon 19 Oct</span><span class="prize-toggle" aria-hidden="true"></span></summary>
+    
+  <div class="card week-card">
+    <p class="roundup">Davey ran the show with 9 points. Dookie: 1 point. We go again.</p>
+    <div class="prize-row">
+      <span class="prize-emoji">🏆</span>
+      <div class="prize-text">
+        <div class="prize-title">Player of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">9 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">💩</span>
+      <div class="prize-text">
+        <div class="prize-title">Bottler of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span><span class="muted">1 pt</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🧱</span>
+      <div class="prize-text">
+        <div class="prize-title">Brick Wall</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">2 clean sheets</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">⚽</span>
+      <div class="prize-text">
+        <div class="prize-title">Goal Machine</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">7 goals</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📈</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Climber</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="muted">up 1 to 4th</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📉</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Faller</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="muted">down 1 to 5th</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">364<img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">8-8</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">Dookie<img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">1-9</span>
+      <span class="h2h-side away h2h-win"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">Rich<img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">4-8</span>
+      <span class="h2h-side away h2h-win"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span></span>
+    </div>
+  </div>
+  </details>
+  <details class="card past-week">
+    <summary class="past-week-head"><span>Week 6 · Tue 6 Oct – Mon 12 Oct</span><span class="prize-toggle" aria-hidden="true"></span></summary>
+    
+  <div class="card week-card">
+    <p class="roundup">Take a bow, Davey: 10 points and the bragging rights. 364 brought 3 points to the party.</p>
+    <div class="prize-row">
+      <span class="prize-emoji">🏆</span>
+      <div class="prize-text">
+        <div class="prize-title">Player of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">10 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">💩</span>
+      <div class="prize-text">
+        <div class="prize-title">Bottler of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="muted">3 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🧱</span>
+      <div class="prize-text">
+        <div class="prize-title">Brick Wall</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">1 clean sheet</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">⚽</span>
+      <div class="prize-text">
+        <div class="prize-title">Goal Machine</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">11 goals</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📈</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Climber</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="muted">up 1 to 2nd</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📉</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Faller</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span><span class="muted">down 1 to 3rd</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">364<img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">3-10</span>
+      <span class="h2h-side away h2h-win"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">Keano<img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">9-4</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">Dookie<img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">6-9</span>
+      <span class="h2h-side away h2h-win"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span></span>
+    </div>
+  </div>
+  </details>
+  <details class="card past-week">
+    <summary class="past-week-head"><span>Week 5 · Tue 15 Sep – Mon 21 Sep</span><span class="prize-toggle" aria-hidden="true"></span></summary>
+    
+  <div class="card week-card">
+    <p class="roundup">Keano, Rich &amp; Davey topped the week on 9 points. Expect to hear about it. Robin scraped 1 point. Thoughts and prayers.</p>
+    <div class="prize-row">
+      <span class="prize-emoji">🏆</span>
+      <div class="prize-text">
+        <div class="prize-title">Player of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">9 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">💩</span>
+      <div class="prize-text">
+        <div class="prize-title">Bottler of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span><span class="muted">1 pt</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🧱</span>
+      <div class="prize-text">
+        <div class="prize-title">Brick Wall</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">2 clean sheets</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">⚽</span>
+      <div class="prize-text">
+        <div class="prize-title">Goal Machine</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="muted">11 goals</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📉</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Faller</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span><span class="muted">down 1 to 4th</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">364<img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">6-1</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">Davey<img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">9-9</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">Keano<img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">9-6</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span></span>
+    </div>
+  </div>
+  </details>
+  <details class="card past-week">
+    <summary class="past-week-head"><span>Week 4 · Tue 8 Sep – Mon 14 Sep</span><span class="prize-toggle" aria-hidden="true"></span></summary>
+    
+  <div class="card week-card">
+    <p class="roundup">364 won the week with 11 points. Insufferable. Dookie managed 1 point. Remarkable.</p>
+    <div class="prize-row">
+      <span class="prize-emoji">🏆</span>
+      <div class="prize-text">
+        <div class="prize-title">Player of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="muted">11 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">💩</span>
+      <div class="prize-text">
+        <div class="prize-title">Bottler of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span><span class="muted">1 pt</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🧱</span>
+      <div class="prize-text">
+        <div class="prize-title">Brick Wall</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">2 clean sheets</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">⚽</span>
+      <div class="prize-text">
+        <div class="prize-title">Goal Machine</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy">364</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">9 goals</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📈</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Climber</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="muted">up 1 to 3rd</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📉</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Faller</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span><span class="muted">down 1 to 3rd</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">364<img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">11-7</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">Robin<img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">10-1</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">Davey<img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">9-8</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span></span>
+    </div>
+  </div>
+  </details>
+  <details class="card past-week">
+    <summary class="past-week-head"><span>Week 3 · Tue 1 Sep – Mon 7 Sep</span><span class="prize-toggle" aria-hidden="true"></span></summary>
+    
+  <div class="card week-card">
+    <p class="roundup">Dookie ran the show with 8 points. Rich: 3 points. We go again.</p>
+    <div class="prize-row">
+      <span class="prize-emoji">🏆</span>
+      <div class="prize-text">
+        <div class="prize-title">Player of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span><span class="muted">8 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">💩</span>
+      <div class="prize-text">
+        <div class="prize-title">Bottler of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="muted">3 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🧱</span>
+      <div class="prize-text">
+        <div class="prize-title">Brick Wall</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span><span class="muted">2 clean sheets</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">⚽</span>
+      <div class="prize-text">
+        <div class="prize-title">Goal Machine</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span><span class="muted">7 goals</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📈</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Climber</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span><span class="muted">up 1 to 2nd</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">364<img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">6-8</span>
+      <span class="h2h-side away h2h-win"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">Rich<img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">3-7</span>
+      <span class="h2h-side away h2h-win"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">Robin<img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">7-4</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span></span>
+    </div>
+  </div>
+  </details>
+  <details class="card past-week">
+    <summary class="past-week-head"><span>Week 2 · Tue 25 Aug – Mon 31 Aug</span><span class="prize-toggle" aria-hidden="true"></span></summary>
+    
+  <div class="card week-card">
+    <p class="roundup">Take a bow, Dookie: 12 points and the bragging rights. Rich brought 1 point to the party.</p>
+    <div class="prize-row">
+      <span class="prize-emoji">🏆</span>
+      <div class="prize-text">
+        <div class="prize-title">Player of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span><span class="muted">12 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">💩</span>
+      <div class="prize-text">
+        <div class="prize-title">Bottler of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="muted">1 pt</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🧱</span>
+      <div class="prize-text">
+        <div class="prize-title">Brick Wall</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span><span class="muted">2 clean sheets</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">⚽</span>
+      <div class="prize-text">
+        <div class="prize-title">Goal Machine</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">9 goals</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📈</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Climber</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="muted">up 2 to 4th</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">📉</span>
+      <div class="prize-text">
+        <div class="prize-title">Biggest Faller</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span><span class="muted">down 3 to 6th</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">364<img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">3-8</span>
+      <span class="h2h-side away h2h-win"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home h2h-win"><span class="player-name">Dookie<img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">12-10</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">Rich<img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">1-9</span>
+      <span class="h2h-side away h2h-win"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span></span>
+    </div>
+  </div>
+  </details>
+  <details class="card past-week">
+    <summary class="past-week-head"><span>Week 1 · Tue 18 Aug – Mon 24 Aug</span><span class="prize-toggle" aria-hidden="true"></span></summary>
+    
+  <div class="card week-card">
+    <p class="roundup">Davey topped the week on 20 points. Expect to hear about it. Keano scraped 6 points. Thoughts and prayers. Hull City beat Manchester United 2-0: +3 giant-kill bonus for Dookie, Robin &amp; Davey.</p>
+    <div class="prize-row">
+      <span class="prize-emoji">🏆</span>
+      <div class="prize-text">
+        <div class="prize-title">Player of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">20 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">💩</span>
+      <div class="prize-text">
+        <div class="prize-title">Bottler of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy">Keano</span><span class="muted">6 pts</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🗡️</span>
+      <div class="prize-text">
+        <div class="prize-title">Giant-Kill of the Week</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy">Dookie</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">Hull City 2-0 Manchester United</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">🧱</span>
+      <div class="prize-text">
+        <div class="prize-title">Brick Wall</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">3 clean sheets</span></div>
+      </div>
+    </div>
+    <div class="prize-row">
+      <span class="prize-emoji">⚽</span>
+      <div class="prize-text">
+        <div class="prize-title">Goal Machine</div>
+        <div class="prize-holder"><span class="owner"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span><span class="muted">11 goals</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">364<img class="avatar avatar-sm" src="images/player_avatars/364_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">8-20</span>
+      <span class="h2h-side away h2h-win"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Daveylad_avatar.jpg" alt="" loading="lazy">Davey</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">Keano<img class="avatar avatar-sm" src="images/player_avatars/keano_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">6-12</span>
+      <span class="h2h-side away h2h-win"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Robin_avatar.jpg" alt="" loading="lazy">Robin</span></span>
+    </div>
+    <div class="h2h-row">
+      <span class="h2h-side home"><span class="player-name">Dookie<img class="avatar avatar-sm" src="images/player_avatars/dookie_avatar.jpg" alt="" loading="lazy"></span></span>
+      <span class="match-badge">8-8</span>
+      <span class="h2h-side away"><span class="player-name"><img class="avatar avatar-sm" src="images/player_avatars/Rich_avatar.jpg" alt="" loading="lazy">Rich</span></span>
+    </div>
+  </div>
+  </details>
   </main>
   <footer class="site-footer">
-    <div class="version-banner">Version <strong>v2.0.0</strong> &nbsp;•&nbsp; Run <strong>#293</strong> &nbsp;•&nbsp; Last deployed <strong>2026-12-02 15:38:57 UTC</strong> &nbsp;•&nbsp; API last fetched <strong>2026-12-02 15:38:57 UTC</strong></div>
+    <div class="version-banner">Version <strong>v2.0.0</strong> &nbsp;•&nbsp; Run <strong>#294</strong> &nbsp;•&nbsp; Last deployed <strong>2026-12-02 15:50:44 UTC</strong> &nbsp;•&nbsp; API last fetched <strong>2026-12-02 15:50:44 UTC</strong></div>
     <button type="button" class="egg-ball" aria-label="Play keepy-uppy">⚽</button>
   </footer>
   <div class="game-overlay" hidden>

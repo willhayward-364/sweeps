@@ -273,7 +273,8 @@ def test_shame_page_lists_unpaid_players():
     render_shame_page(output_path=out)
     html = out.read_text(encoding="utf-8")
     for player in fetch_and_score.UNPAID_SUBS:
-        assert fetch_and_score.get_player_display_name(player) in html
+        assert fetch_and_score.get_player_display_name(player).upper() in html   # WANTED poster
+    assert html.count('class="card wanted-card"') == len(fetch_and_score.UNPAID_SUBS)
     assert 'href="shame.html" class="nav-btn active"' in html
 
     original = list(fetch_and_score.UNPAID_SUBS)
@@ -344,13 +345,78 @@ def test_fixture_highlights():
 
 
 def test_paid_celebration_lasts_48_hours():
-    from datetime import datetime, timedelta, timezone
+    from datetime import timedelta
     paid = module.RECENTLY_PAID["Player F"]
     assert module.active_celebrations(paid + timedelta(hours=1))
     assert "legend" in module.render_celebration_banner(paid + timedelta(hours=47))
     assert not module.active_celebrations(paid + timedelta(hours=48, minutes=1))
     assert module.render_celebration_cards(paid + timedelta(hours=49)) == ""
     assert "Player F" not in module.UNPAID_SUBS
+
+
+def test_h2h_pairings_meet_everyone_once_in_five_weeks():
+    seen = set()
+    for week in range(5):
+        pairs = module.h2h_pairings(week)
+        players = [p for pair in pairs for p in pair]
+        assert sorted(players) == sorted(module.PLAYERS)      # everyone plays every week
+        seen.update(frozenset(pair) for pair in pairs)
+    assert len(seen) == 15                                     # all 15 possible pairings
+
+
+def _m(when, home, hs, away, as_):
+    return {"utcDate": when, "status": "FINISHED", "homeTeam": {"name": home},
+            "awayTeam": {"name": away}, "score": {"fullTime": {"home": hs, "away": as_}}}
+
+
+def test_weeks_awards_and_roundup():
+    from datetime import datetime, timezone
+    matches = [
+        _m("2026-11-15T15:00:00Z", "Arsenal FC", 3, "Liverpool FC", 0),        # Sun: week of Tue 10 Nov
+        _m("2026-11-21T15:00:00Z", "Hull City AFC", 2, "Chelsea FC", 1),       # Sat: week of Tue 17 Nov (giant kill)
+        _m("2026-11-23T20:00:00Z", "Everton FC", 0, "Fulham FC", 0),           # Mon: same week
+    ]
+    weeks = module.build_weeks(matches, now=datetime(2026, 11, 25, 12, tzinfo=timezone.utc))
+    assert [w["label"] for w in weeks] == ["Tue 10 Nov – Mon 16 Nov", "Tue 17 Nov – Mon 23 Nov"]
+    assert all(w["complete"] for w in weeks)
+    week2 = weeks[1]
+    awards = {a["title"]: a for a in module.week_awards(week2)}
+    # Davey: Hull win + giant kill (6) + Everton draw & clean sheet (2) = 8
+    # Robin: Hull win + giant kill (6) + Fulham draw & clean sheet (2) = 8
+    assert awards["Player of the Week"]["players"] == ["Player E", "Player F"]
+    assert awards["Giant-Kill of the Week"]["value"] == "Hull City 2-1 Chelsea"
+    assert awards["Biggest Faller"]["value"] == "down 2 to 4th"
+    text = module.week_roundup(week2)
+    assert "Robin &amp; Davey" in text and "364, Keano &amp; Rich" in text and "giant-kill" in text
+
+    # While a week is still going, no Bottler or table-move awards yet
+    live = module.build_weeks(matches, now=datetime(2026, 11, 22, 12, tzinfo=timezone.utc))[-1]
+    assert not live["complete"]
+    titles = {a["title"] for a in module.week_awards(live)}
+    assert "Bottler of the Week" not in titles and "Biggest Faller" not in titles
+    assert module.week_roundup(live).startswith("So far")
+
+
+def test_badges_from_streaks():
+    games = [(2, 0, False), (1, 0, False), (3, 1, False), (0, 0, False), (5, 2, False)]
+    assert module._streaks(games, lambda r: r[0] > r[1], 3) == 1     # won 3 in a row once
+    assert module._streaks(games, lambda r: r[0] >= r[1], 5) == 1    # unbeaten 5
+    assert module._streaks(games, lambda r: r[1] == 0, 3) == 0       # no 3 clean sheets in a row
+
+
+def test_shame_escalates_with_days():
+    from datetime import timedelta
+    since = module.UNPAID_SINCE
+    assert module.shame_level(module.days_unpaid(since + timedelta(days=3))) == "UNPAID"
+    assert module.shame_level(module.days_unpaid(since + timedelta(days=10))) == "OVERDUE"
+    assert module.shame_level(module.days_unpaid(since + timedelta(days=20))) == "NAMED & SHAMED"
+    assert module.shame_level(module.days_unpaid(since + timedelta(days=40))) == "BAILIFFS SENT"
+    # Days count from the season's first match
+    first = module.first_match_date([_m("2026-08-21T19:00:00Z", "Arsenal FC", 1, "Chelsea FC", 0),
+                                     _m("2026-09-01T19:00:00Z", "Hull City AFC", 1, "Chelsea FC", 0)])
+    assert str(first) == "2026-08-21"
+    from datetime import date
+    assert module.days_unpaid(date(2026, 11, 28), since=first) == 99
 
 
 def test_latest_results_page_renders_team_crests():
