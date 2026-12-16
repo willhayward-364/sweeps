@@ -29,6 +29,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v5
         with:
+          # The branch's latest commit, not the one the run was queued against:
+          # GitHub sometimes starts scheduled runs hours or days late.
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - name: Set up Python
@@ -48,28 +51,34 @@ jobs:
           echo "FETCH_TIMESTAMP=$TIMESTAMP" >> $GITHUB_ENV
           echo "API Heartbeat generated at: $TIMESTAMP"
 
-      - name: Execute API Fetch & HTML Generation
+      - name: Build the pages and save them
         env:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
           DEPLOYMENT_TIMESTAMP: ${{ env.FETCH_TIMESTAMP }}
-        run: python fetch_and_score.py
-
-      - name: Commit and Push Updated Site safely
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
 
-          git add -A
-
-          if ! git diff --staged --quiet; then
-            echo "Changes detected. Committing and pushing..."
+          # Build from the latest version of the branch and push. If the branch moved
+          # on while this ran, start again from the new latest version and rebuild,
+          # rather than merging generated pages (merging them line by line once
+          # duplicated a row on This Week). Pushes back to the branch the run was
+          # started on, so manual runs on other branches never touch main.
+          for attempt in 1 2 3; do
+            python fetch_and_score.py
+            git add -A
+            if git diff --staged --quiet; then
+              echo "ℹ️ No changes detected. Nothing to save."
+              exit 0
+            fi
             git commit -m "API Fetch Heartbeat: ${{ env.FETCH_TIMESTAMP }} [skip ci]"
-            # Push back to the branch this run was started on (main for the
-            # scheduled runs), so manual runs on other branches never touch main.
-            # If someone pushed code while this ran, put this update on top of it
-            # (this run's freshly built pages win any clash), then save.
-            git pull --rebase -X theirs origin ${{ github.ref_name }}
-            git push origin HEAD:${{ github.ref_name }}
-          else
-            echo "ℹ️ No changes detected. Skipping push safely."
-          fi
+            if git push origin "HEAD:$BRANCH"; then
+              exit 0
+            fi
+            echo "Branch changed while this ran; rebuilding from the latest version (attempt $attempt)"
+            git fetch origin "$BRANCH"
+            git reset --hard "origin/$BRANCH"
+          done
+          echo "Could not save after 3 attempts"
+          exit 1
